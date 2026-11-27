@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom'
 import { MarkdownContent } from '../components/MarkdownContent'
 import { SEO } from '../components/SEO'
 import homeContent from '../content/home.md?raw'
+import { assetUrl } from '../lib/assetUrl'
 import { blogPosts } from '../lib/blog'
-import { markdownBody } from '../lib/markdown'
+import { markdownBody, pageImage } from '../lib/markdown'
 import { siteConfig } from '../lib/siteConfig'
-import aboutPhoto from '../content/aboutphoto.webp'
 
 function formatDate(date: string): string {
   return new Date(date).toLocaleDateString(undefined, {
@@ -16,6 +16,7 @@ function formatDate(date: string): string {
 }
 
 const latestPost = blogPosts[0]
+const photo = pageImage(homeContent)
 
 export function HomePage() {
   return (
@@ -26,18 +27,20 @@ export function HomePage() {
       />
       {latestPost ? (
         <div className="home-latest">
-      <div className="about-layout">
-        <div className="about-content">
-          <MarkdownContent>{markdownBody(homeContent)}</MarkdownContent>
-        </div>
-        <img
-          className="about-photo"
-          src={aboutPhoto}
-          alt={`${siteConfig.authorName}`}
-          width={900}
-          height={900}
-        />
-      </div>
+          <div className="about-layout">
+            <div className="about-content">
+              <MarkdownContent>{markdownBody(homeContent)}</MarkdownContent>
+            </div>
+            {photo.show && photo.src ? (
+              <img
+                className="about-photo"
+                src={assetUrl(photo.src)}
+                alt={`${siteConfig.authorName}`}
+                width={900}
+                height={900}
+              />
+            ) : null}
+          </div>
           <h2>Latest from the blog</h2>
           <Link to={`/blog/${latestPost.slug}`} className="home-latest-preview">
             <h3>{latestPost.title}</h3>

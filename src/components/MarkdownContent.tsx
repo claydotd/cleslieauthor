@@ -2,15 +2,11 @@ import type { Components } from 'react-markdown'
 import ReactMarkdown from 'react-markdown'
 import { Link } from 'react-router-dom'
 import remarkGfm from 'remark-gfm'
-
-const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '')
+import { assetUrl } from '../lib/assetUrl'
 
 function withBase(src: string | undefined): string | undefined {
   if (!src) return src
-  if (src.startsWith('/') && !src.startsWith('//')) {
-    return `${baseUrl}${src}`
-  }
-  return src
+  return assetUrl(src)
 }
 
 const components: Components = {

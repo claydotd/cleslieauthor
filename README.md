@@ -13,7 +13,7 @@ Edit blog posts and pages in the browser:
 | Collection | Edits |
 | --- | --- |
 | Blog | `src/content/blogs/*.md` |
-| Pages | `src/content/home.md`, `about.md`, `blog-intro.md`, `contact.md`, `portfolio.md`, `press-kit.md` (each has a **Show in navigation** toggle) |
+| Pages | `src/content/home.md`, `about.md`, `blog-intro.md`, `contact.md`, `portfolio.md`, `press-kit.md` (each has a **Show in navigation** toggle; Home and About also have **Show page image** + image picker) |
 | Media | Uploads to `public/images/` (use `/images/...` in Markdown) |
 
 CMS config: [`public/admin/config.yml`](public/admin/config.yml). Keep it in sync with [`agdforms/cmleslie/`](https://github.com/claydotd/agdforms) when collections change. The live UI is hosted on agdforms so Netlify GitHub OAuth can complete (same setup as FoMBL).

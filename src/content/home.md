@@ -1,5 +1,7 @@
 ---
 show_in_nav: true
+show_image: true
+image: /images/aboutphoto.webp
 ---
 
 # C. M. Leslie

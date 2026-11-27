@@ -1,5 +1,7 @@
 ---
 show_in_nav: false
+show_image: true
+image: /images/aboutphoto.webp
 ---
 
 # About

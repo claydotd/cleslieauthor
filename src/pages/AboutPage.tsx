@@ -1,9 +1,11 @@
 import { MarkdownContent } from '../components/MarkdownContent'
 import { SEO } from '../components/SEO'
 import aboutContent from '../content/about.md?raw'
-import aboutPhoto from '../content/aboutphoto.webp'
-import { markdownBody } from '../lib/markdown'
+import { assetUrl } from '../lib/assetUrl'
+import { markdownBody, pageImage } from '../lib/markdown'
 import { canonicalUrl, siteConfig } from '../lib/siteConfig'
+
+const photo = pageImage(aboutContent)
 
 export function AboutPage() {
   return (
@@ -17,13 +19,15 @@ export function AboutPage() {
         <div className="about-content">
           <MarkdownContent>{markdownBody(aboutContent)}</MarkdownContent>
         </div>
-        <img
-          className="about-photo"
-          src={aboutPhoto}
-          alt={`${siteConfig.authorName}`}
-          width={900}
-          height={900}
-        />
+        {photo.show && photo.src ? (
+          <img
+            className="about-photo"
+            src={assetUrl(photo.src)}
+            alt={`${siteConfig.authorName}`}
+            width={900}
+            height={900}
+          />
+        ) : null}
       </div>
     </section>
   )

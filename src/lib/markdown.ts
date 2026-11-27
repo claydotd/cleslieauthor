@@ -2,6 +2,8 @@ import { parse } from 'yaml'
 
 export type PageFrontmatter = {
   show_in_nav?: boolean
+  show_image?: boolean
+  image?: string
 }
 
 /**
@@ -37,4 +39,21 @@ export function showInNav(raw: string, defaultValue: boolean): boolean {
   return typeof frontmatter.show_in_nav === 'boolean'
     ? frontmatter.show_in_nav
     : defaultValue
+}
+
+/** Page photo from frontmatter: shown only when toggled on and a path is set. */
+export function pageImage(
+  raw: string,
+  defaultShow = true,
+): { show: boolean; src: string | null } {
+  const { frontmatter } = splitMarkdown(raw)
+  const src =
+    typeof frontmatter.image === 'string' && frontmatter.image.trim()
+      ? frontmatter.image.trim()
+      : null
+  const show =
+    (typeof frontmatter.show_image === 'boolean'
+      ? frontmatter.show_image
+      : defaultShow) && !!src
+  return { show, src }
 }
