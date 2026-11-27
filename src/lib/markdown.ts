@@ -1,0 +1,40 @@
+import { parse } from 'yaml'
+
+export type PageFrontmatter = {
+  show_in_nav?: boolean
+}
+
+/**
+ * Split raw Markdown into optional YAML frontmatter and body.
+ * Files without frontmatter return an empty frontmatter object and the full string as body.
+ */
+export function splitMarkdown(raw: string): {
+  frontmatter: PageFrontmatter
+  body: string
+} {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/)
+  if (!match) {
+    return { frontmatter: {}, body: raw }
+  }
+
+  const parsed = parse(match[1]) as PageFrontmatter | null
+  return {
+    frontmatter: parsed && typeof parsed === 'object' ? parsed : {},
+    body: match[2].trim(),
+  }
+}
+
+/**
+ * Returns the Markdown body, stripping YAML frontmatter when present.
+ * Passthrough for files that have no frontmatter (legacy page content).
+ */
+export function markdownBody(raw: string): string {
+  return splitMarkdown(raw).body
+}
+
+export function showInNav(raw: string, defaultValue: boolean): boolean {
+  const { frontmatter } = splitMarkdown(raw)
+  return typeof frontmatter.show_in_nav === 'boolean'
+    ? frontmatter.show_in_nav
+    : defaultValue
+}

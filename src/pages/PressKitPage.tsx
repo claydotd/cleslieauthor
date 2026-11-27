@@ -1,6 +1,7 @@
 import { MarkdownContent } from '../components/MarkdownContent'
 import { SEO } from '../components/SEO'
 import pressKitContent from '../content/press-kit.md?raw'
+import { markdownBody } from '../lib/markdown'
 import { canonicalUrl, siteConfig } from '../lib/siteConfig'
 
 export function PressKitPage() {
@@ -11,7 +12,7 @@ export function PressKitPage() {
         description={`Press materials, bios, and media contacts for ${siteConfig.authorName}.`}
         canonical={canonicalUrl('/press-kit')}
       />
-      <MarkdownContent>{pressKitContent}</MarkdownContent>
+      <MarkdownContent>{markdownBody(pressKitContent)}</MarkdownContent>
     </section>
   )
 }

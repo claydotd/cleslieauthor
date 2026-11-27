@@ -1,3 +1,7 @@
+---
+show_in_nav: false
+---
+
 # Press Kit
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Use this page for **short and long bios**, headshots, and talking points. Everything below is placeholder copy.

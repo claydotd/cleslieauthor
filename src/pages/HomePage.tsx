@@ -3,6 +3,7 @@ import { MarkdownContent } from '../components/MarkdownContent'
 import { SEO } from '../components/SEO'
 import homeContent from '../content/home.md?raw'
 import { blogPosts } from '../lib/blog'
+import { markdownBody } from '../lib/markdown'
 import { siteConfig } from '../lib/siteConfig'
 import aboutPhoto from '../content/aboutphoto.webp'
 
@@ -27,7 +28,7 @@ export function HomePage() {
         <div className="home-latest">
       <div className="about-layout">
         <div className="about-content">
-          <MarkdownContent>{homeContent}</MarkdownContent>
+          <MarkdownContent>{markdownBody(homeContent)}</MarkdownContent>
         </div>
         <img
           className="about-photo"

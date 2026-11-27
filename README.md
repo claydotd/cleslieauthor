@@ -1,10 +1,30 @@
-# Author Website Template (React + Vite)
+# C. M. Leslie author site (React + Vite)
 
-## Blog Authoring
+Live site: https://cmleslie.scot
+
+## Content admin (Decap CMS)
+
+Edit blog posts and pages in the browser:
+
+**https://agdforms.netlify.app/cmleslie/**
+
+`https://cmleslie.scot/admin/` redirects there. You need write access to this GitHub repo (`claydotd/cleslieauthor`). Saves commit to `main` and GitHub Pages redeploys automatically.
+
+| Collection | Edits |
+| --- | --- |
+| Blog | `src/content/blogs/*.md` |
+| Pages | `src/content/home.md`, `about.md`, `blog-intro.md`, `contact.md`, `portfolio.md`, `press-kit.md` (each has a **Show in navigation** toggle) |
+| Media | Uploads to `public/images/` (use `/images/...` in Markdown) |
+
+CMS config: [`public/admin/config.yml`](public/admin/config.yml). Keep it in sync with [`agdforms/cmleslie/`](https://github.com/claydotd/agdforms) when collections change. The live UI is hosted on agdforms so Netlify GitHub OAuth can complete (same setup as FoMBL).
+
+## Edit Markdown in Git (fallback)
+
+### Blog posts
 
 Add markdown files to `src/content/blogs`.
 
-Each post must start with frontmatter in this format:
+Each post must start with frontmatter:
 
 ```md
 ---
@@ -18,22 +38,20 @@ author: "Author Name"
 ---
 ```
 
-Then write normal markdown content below it.
-
 Filename becomes the URL slug:
 
-- `src/content/blogs/my-new-post.md` -> `/blog/my-new-post`
+- `src/content/blogs/my-new-post.md` → `/blog/my-new-post`
 
-### Reusable post template
+Copy `src/content/blogs/_template.md` for a starter file. Files starting with `_` are ignored by the blog loader.
 
-Copy `src/content/blogs/_template.md` to a new file in the same folder, then update the YAML frontmatter fields (`title`, `date`, `tags`, etc.) and the markdown content.
+### Pages
 
-Note: files starting with `_` are ignored by the blog loader (so the template itself does not show up as a published post).
+Edit the Markdown files under `src/content/` (home, about, blog-intro, contact, portfolio, press-kit). After a CMS save they may include empty YAML frontmatter; the site strips that automatically.
 
-## GitHub Pages Deployment
+## Site details
 
-The website auto updates using Github Actions
+Edit [`src/lib/siteConfig.ts`](src/lib/siteConfig.ts).
 
-## Edit site details 
-You'll fine them in `src/lib/siteconfig.ts`
+## GitHub Pages deployment
 
+Pushes to `main` (including CMS saves) build and deploy via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).

@@ -2,6 +2,7 @@ import { MarkdownContent } from '../components/MarkdownContent'
 import { SEO } from '../components/SEO'
 import aboutContent from '../content/about.md?raw'
 import aboutPhoto from '../content/aboutphoto.webp'
+import { markdownBody } from '../lib/markdown'
 import { canonicalUrl, siteConfig } from '../lib/siteConfig'
 
 export function AboutPage() {
@@ -14,7 +15,7 @@ export function AboutPage() {
       />
       <div className="about-layout">
         <div className="about-content">
-          <MarkdownContent>{aboutContent}</MarkdownContent>
+          <MarkdownContent>{markdownBody(aboutContent)}</MarkdownContent>
         </div>
         <img
           className="about-photo"

@@ -1,6 +1,7 @@
 import { MarkdownContent } from '../components/MarkdownContent'
 import { SEO } from '../components/SEO'
 import contactContent from '../content/contact.md?raw'
+import { markdownBody } from '../lib/markdown'
 import { canonicalUrl, siteConfig } from '../lib/siteConfig'
 
 export function ContactPage() {
@@ -11,7 +12,7 @@ export function ContactPage() {
         description={`Get in touch with ${siteConfig.authorName}.`}
         canonical={canonicalUrl('/contact')}
       />
-      <MarkdownContent>{contactContent}</MarkdownContent>
+      <MarkdownContent>{markdownBody(contactContent)}</MarkdownContent>
     </section>
   )
 }

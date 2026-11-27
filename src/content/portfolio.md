@@ -1,3 +1,7 @@
+---
+show_in_nav: false
+---
+
 # Portfolio
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. This page shows how **tables**, lists, and links are written in Markdown.

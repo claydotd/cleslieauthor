@@ -1,3 +1,7 @@
+---
+show_in_nav: false
+---
+
 # About
 
 C M Leslie was born and raised in Scotland, brought up on books and stories. In a search for meaning, they studied Philosophy at the University of Dundee, surviving off of books from her part time job at a bookshop. After doing a Masters and still unable to find the meaning of life, she found herself in a corporate job. 

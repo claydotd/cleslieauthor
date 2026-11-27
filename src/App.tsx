@@ -8,12 +8,7 @@ import { HomePage } from './pages/HomePage'
 import { PortfolioPage } from './pages/PortfolioPage'
 import { PressKitPage } from './pages/PressKitPage'
 import { NotFoundPage } from './pages/NotFoundPage'
-
-const navItems = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/blog', label: 'Blog' },
-  { to: '/contact', label: 'Contact' },
-]
+import { navItems } from './lib/nav'
 
 function NavMenu({ onClose }: { onClose: () => void }) {
   return (

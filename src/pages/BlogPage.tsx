@@ -3,6 +3,7 @@ import { MarkdownContent } from '../components/MarkdownContent'
 import { SEO } from '../components/SEO'
 import blogIntro from '../content/blog-intro.md?raw'
 import { blogPosts, blogTags } from '../lib/blog'
+import { markdownBody } from '../lib/markdown'
 import { canonicalUrl, siteConfig } from '../lib/siteConfig'
 
 function formatDate(date: string): string {
@@ -48,7 +49,7 @@ export function BlogPage() {
         canonical={canonicalUrl('/blog')}
       />
       <h1>Blog</h1>
-      <MarkdownContent>{blogIntro}</MarkdownContent>
+      <MarkdownContent>{markdownBody(blogIntro)}</MarkdownContent>
 
       <div className="blog-filters">
         {blogTags.length > 0 ? (
